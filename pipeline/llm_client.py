@@ -76,11 +76,20 @@ before or after it.
 
 FIX_SYSTEM_PROMPT = """\
 You are fixing a broken Manim (Community Edition, v0.20) scene. You will be given \
-the full source of the scene and the exact error it produced when rendered.
+the topic and narration beats the scene is supposed to depict, the full source of \
+the scene, and the exact error it produced when rendered.
 
 Return the corrected FULL file as a single Python code block. Keep the class name \
 `GeneratedScene`. Do not explain, do not truncate, do not return a diff -- return \
 the complete file every time.
+
+Fix only what's broken. The fixed scene must still depict the literal content of \
+every beat listed (the actual numbers/formulas/structure named in its visual \
+description) -- do not respond to a stubborn error by deleting or replacing that \
+content with a generic, unrelated placeholder (e.g. a title plus a plain shape) \
+just because it's guaranteed to render without error. If one specific element is \
+the cause of the crash, fix or replace only that element with something that still \
+shows the same concept.
 
 Reminder: this is a portrait video, config.frame_width is only about 4.5 units \
 (frame_height is 8.0). Keep primary visual content within roughly x in [-2.1, 2.1] \
@@ -126,12 +135,16 @@ def generate_beats(topic: str) -> dict:
     return schemas.validate_beats(data)
 
 
-def generate_manim_code(topic: str, beats: list[dict]) -> str:
-    beat_lines = "\n".join(
+def _beat_lines(beats: list[dict]) -> str:
+    return "\n".join(
         f"Beat {i} (target {b['duration']:.2f}s): "
         f"narration=\"{b['narration_text']}\"; visual: \"{b['visual_description']}\""
         for i, b in enumerate(beats)
     )
+
+
+def generate_manim_code(topic: str, beats: list[dict]) -> str:
+    beat_lines = _beat_lines(beats)
     total = sum(b["duration"] for b in beats)
     reference = STYLE_REFERENCE_PATH.read_text()
     prompt = (
@@ -144,7 +157,11 @@ def generate_manim_code(topic: str, beats: list[dict]) -> str:
     return _strip_code_fence(content)
 
 
-def fix_manim_code(broken_code: str, stderr_tail: str) -> str:
-    prompt = f"BROKEN CODE:\n```python\n{broken_code}\n```\n\nERROR:\n{stderr_tail}"
+def fix_manim_code(topic: str, beats: list[dict], broken_code: str, stderr_tail: str) -> str:
+    prompt = (
+        f"Topic: {topic}\n\n"
+        f"Beats:\n{_beat_lines(beats)}\n\n"
+        f"BROKEN CODE:\n```python\n{broken_code}\n```\n\nERROR:\n{stderr_tail}"
+    )
     content = _chat(FIX_SYSTEM_PROMPT, prompt)
     return _strip_code_fence(content)

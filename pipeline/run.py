@@ -88,7 +88,7 @@ def main() -> None:
     total_duration = sum(d["duration"] for d in durations)
 
     print("[run] rendering (self-correcting loop)...")
-    video_path = render.render_scene(code, "GeneratedScene", output_dir)
+    video_path = render.render_scene(code, "GeneratedScene", output_dir, topic, beats_with_durations)
 
     print("[run] muxing final video...")
     final_path = output_dir / "final.mp4"
