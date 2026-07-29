@@ -23,6 +23,11 @@ directions, no asterisks.
 - Each beat's narration_text should read naturally aloud in about 3-7 seconds.
 - visual_description is a plain-English description of what appears/animates on \
 screen for that beat only (this will be given to a Manim programmer, not spoken).
+- visual_description must depict the literal subject matter of narration_text: the \
+actual numbers, formulas, labels, or structure being talked about (e.g. for Pascal's \
+triangle, the actual rows of numbers and how each is built from the two above it) -- \
+never a generic or decorative stand-in (e.g. plain shapes, abstract icons) that isn't \
+the thing being explained.
 - Keep the topic scoped to what Manim can express well: math, CS/algorithms, \
 logic, code comparisons, quick conceptual reveals.
 """
@@ -46,6 +51,9 @@ animations. Make the visuals elaborate and well-animated.
 - Do not put any marker/label text on screen either: no "Manim", no scene/class \
 names, no "Beat 1"-style labels, no watermarks, no debug text. Only content that \
 actually explains the topic.
+- Render the literal content each visual_description names -- the actual numbers, \
+formulas, or structure it describes -- not a generic/decorative substitute (e.g. \
+plain shapes or icons standing in for a concept instead of showing it).
 
 Frame is narrow and tall (portrait video), NOT the usual wide layout:
 - config.frame_width is about 4.5 units, config.frame_height is 8.0 units.
