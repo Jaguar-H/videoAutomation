@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+output/
+client_secret.json
+youtube_token.json
+*.onnx
+*.bin
+manim/media/
+kokoro-tts/input.txt
+kokoro-tts/output.wav
