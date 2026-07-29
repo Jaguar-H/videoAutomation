@@ -8,7 +8,9 @@ import llm_client
 OUTPUT_FILENAME = "scene.mp4"
 
 
-def render_scene(code: str, class_name: str, output_dir: Path, max_attempts: int = None) -> Path:
+def render_scene(
+    code: str, class_name: str, output_dir: Path, topic: str, beats: list[dict], max_attempts: int = None
+) -> Path:
     max_attempts = max_attempts or config.MAX_RENDER_ATTEMPTS
     scene_path = output_dir / "scene.py"
     media_dir = output_dir / "media"
@@ -35,6 +37,6 @@ def render_scene(code: str, class_name: str, output_dir: Path, max_attempts: int
 
         print(f"[render] attempt {attempt}/{max_attempts} failed", file=sys.stderr)
         if attempt < max_attempts:
-            code = llm_client.fix_manim_code(code, last_stderr)
+            code = llm_client.fix_manim_code(topic, beats, code, last_stderr)
 
     raise RuntimeError(f"Manim render failed after {max_attempts} attempts.\nLast error:\n{last_stderr}")
