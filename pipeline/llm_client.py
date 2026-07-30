@@ -54,6 +54,20 @@ actually explains the topic.
 - Render the literal content each visual_description names -- the actual numbers, \
 formulas, or structure it describes -- not a generic/decorative substitute (e.g. \
 plain shapes or icons standing in for a concept instead of showing it).
+- This machine has no LaTeX distribution installed. NEVER use `Tex`, `MathTex`, or \
+`SingleStringMathTex` -- they will crash with `FileNotFoundError: latex`. Build \
+formulas out of plain `Text` instead (unicode is fine: ² ∞ → ∑ π etc, or spelled-out \
+approximations like "x^2" or "n -> infinity"). `DecimalNumber`/`Integer`/`Variable` \
+also render via LaTeX by default -- if you use them, always pass `mob_class=Text`, \
+or just animate a plain `Text` object's value manually instead.
+- `NumberPlane` and `Axes` convert coordinates to points with `.c2p(x, y)` \
+(coords_to_point) -- NEVER `.n2p()`, which only exists on the 1D `NumberLine` and \
+does not exist on `NumberPlane`/`Axes`.
+- `VGroup` accepts ONLY `VMobject` instances -- NEVER pass `*self.mobjects` (or any \
+mix of mobject types that could include an `ImageMobject`, `Group`, or plain \
+`Mobject`) into a `VGroup(...)`. To fade out or group everything currently on \
+screen, use `Group(*self.mobjects)` instead (accepts any `Mobject`), or just call \
+`self.play(*[FadeOut(m) for m in self.mobjects])` / `self.clear()` directly.
 
 Frame is narrow and tall (portrait video), NOT the usual wide layout:
 - config.frame_width is about 4.5 units, config.frame_height is 8.0 units.
@@ -97,6 +111,24 @@ and y in [-3.7, 3.7], scaling wide objects down with scale_to_fit_width if neede
 No subtitles/captions and no marker/label text (scene names, "Beat 1", watermarks, \
 debug text) on screen. Timing does not need to hit the target exactly -- the final \
 video and narration audio are allowed to end up slightly different lengths.
+
+Reminder: this machine has no LaTeX distribution installed. If the error mentions \
+`latex`, `FileNotFoundError`, or comes from `Tex`/`MathTex`/`SingleStringMathTex`, \
+that's why -- remove all uses of those classes (and of `DecimalNumber`/`Integer`/ \
+`Variable` without `mob_class=Text`) and rebuild that content with plain `Text` \
+instead.
+
+Reminder: if the error is `AttributeError: ... object has no attribute 'n2p'`, \
+that method doesn't exist on `NumberPlane`/`Axes` -- replace every `.n2p(...)` call \
+on that object with `.c2p(...)` (coords_to_point). Check the whole file, not just \
+the line in the traceback -- fix every occurrence.
+
+Reminder: if the error is `TypeError: Only values of type VMobject can be added as \
+submobjects of VGroup`, some non-`VMobject` (e.g. `ImageMobject`, `Group`, or a \
+plain `Mobject`) was passed into a `VGroup(...)` -- this happens most often with \
+`VGroup(..., *self.mobjects)`. Replace that `VGroup` with `Group` (accepts any \
+`Mobject`), or drop the offending item. Check the whole file for the same pattern, \
+not just the line in the traceback.
 """
 
 
@@ -104,6 +136,7 @@ def _chat(system: str, prompt: str) -> str:
     response = _client.messages.create(
         model=config.ANTHROPIC_MODEL,
         max_tokens=config.ANTHROPIC_MAX_TOKENS,
+        thinking={"type": "disabled"},
         system=system,
         messages=[{"role": "user", "content": prompt}],
     )
@@ -114,6 +147,7 @@ def _chat_structured(system: str, prompt: str, schema: dict, tool_name: str) -> 
     response = _client.messages.create(
         model=config.ANTHROPIC_MODEL,
         max_tokens=config.ANTHROPIC_MAX_TOKENS,
+        thinking={"type": "disabled"},
         system=system,
         messages=[{"role": "user", "content": prompt}],
         tools=[{"name": tool_name, "input_schema": schema}],

@@ -18,6 +18,8 @@ MAX_RENDER_ATTEMPTS = 3
 TTS_VOICE = "am_michael"
 TTS_SPEED = 1.05
 MANIM_QUALITY_FLAG = "-qm"
+RENDER_RESOLUTION = "1080,1920"        # forced via CLI so a generated scene can't silently render landscape
+MIN_DURATION_RATIO = 0.7               # rendered video must be at least this fraction of the narration's length
 
 YOUTUBE_CLIENT_SECRET = ROOT / "pipeline" / "client_secret.json"
 YOUTUBE_TOKEN_FILE = ROOT / "pipeline" / "youtube_token.json"
