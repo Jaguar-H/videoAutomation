@@ -8,3 +8,12 @@ youtube_token.json
 manim/media/
 kokoro-tts/input.txt
 kokoro-tts/output.wav
+pipeline/voice_reference/
+
+Qwen3-TTS/
+kokoro-tts/
+.DS_Store
+.vscode/
+script.js
+pipeline/assets/
+pipeline/zach.wav

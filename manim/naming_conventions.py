@@ -23,7 +23,7 @@ GOOD_CODE = """def total_price(
 class NamingConventions(Scene):
     def construct(self):
         title = Text("Naming Conventions", font_size=40, weight=BOLD)
-        title.to_edge(UP, buff=0.6)
+        title.move_to([-0.2, 2.8, 0])  # near top of safe area
         self.play(Write(title))
 
         bad_label = Text("Bad", font_size=36, color=RED, weight=BOLD)
@@ -33,9 +33,10 @@ class NamingConventions(Scene):
             formatter_style="monokai",
             background="window",
         )
-        bad_code.scale_to_fit_width(config.frame_width - 0.8)
+        bad_code.scale_to_fit_width(min(bad_code.width, 3.2))
         bad_group = VGroup(bad_label, bad_code).arrange(DOWN, buff=0.4)
-        bad_group.move_to(ORIGIN)
+        bad_group.scale_to_fit_height(min(bad_group.height, 5.0))
+        bad_group.move_to([-0.2, 0.4, 0])  # safe area center
 
         self.play(FadeIn(bad_group, shift=UP * 0.3))
         self.wait(0.5)
@@ -58,9 +59,10 @@ class NamingConventions(Scene):
             formatter_style="monokai",
             background="window",
         )
-        good_code.scale_to_fit_width(config.frame_width - 0.8)
+        good_code.scale_to_fit_width(min(good_code.width, 3.2))
         good_group = VGroup(good_label, good_code).arrange(DOWN, buff=0.4)
-        good_group.move_to(ORIGIN)
+        good_group.scale_to_fit_height(min(good_group.height, 5.0))
+        good_group.move_to([-0.2, 0.4, 0])  # safe area center
 
         self.play(FadeIn(good_group, shift=UP * 0.3))
         self.wait(1.5)
@@ -70,6 +72,6 @@ class NamingConventions(Scene):
             font_size=30,
             color=YELLOW,
             weight=BOLD,
-        ).to_edge(DOWN, buff=0.8)
+        ).move_to([-0.2, -2.0, 0])  # near bottom of safe area
         self.play(Write(tip))
         self.wait(2)

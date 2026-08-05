@@ -1,170 +1,145 @@
-The Collatz Conjecture
-The Basel Problem
-The Riemann Hypothesis
-P vs NP Explained
-Euler's Identity
-Euler's Formula
-The Golden Ratio
-Fibonacci Sequence
-Pascal's Triangle
-Fractals
-The Mandelbrot Set
-Julia Sets
-Chaos Theory
-The Butterfly Effect
-Sierpinski Triangle
-Koch Snowflake
-Dragon Curve
-Voronoi Diagrams
-Delaunay Triangulation
-Bezier Curves
-Fourier Series
-Fourier Transform
-Taylor Series
-Maclaurin Series
-Prime Numbers
-Twin Primes
-Perfect Numbers
-Happy Numbers
-Modular Arithmetic
-Chinese Remainder Theorem
-Hash Functions Explained
-Binary Numbers
-Hexadecimal
-Floating Point Errors
-How Binary Search Works
-How Merge Sort Works
-How Quick Sort Works
-How Heap Sort Works
-How Radix Sort Works
-Bubble Sort Visualized
-Selection Sort Visualized
-Insertion Sort Visualized
-Breadth First Search (BFS)
-Depth First Search (DFS)
-Dijkstra's Algorithm
-A* Pathfinding
-Topological Sort
+Binary Search
+Merge Sort
+Quick Sort
+Bubble Sort
+Heap Sort
+BFS
+DFS
+Dijkstra
+A*
 Dynamic Programming
-Greedy Algorithms
-Backtracking
-Recursion Visualized
-Stacks Explained
-Queues Explained
-Hash Maps Explained
-Bloom Filters
-Tries
-Binary Search Trees
-AVL Trees
-Red-Black Trees
-B-Trees
-Segment Trees
-Fenwick Trees
-Union-Find (Disjoint Sets)
-Graphs Explained
-CPU Cache Explained
-How RAM Works
-How Memory Addresses Work
-Pointers Explained
-Call Stack Explained
-Heap vs Stack
-Garbage Collection
-Memory Leaks
-Compilers Explained
-Interpreters Explained
-Bytecode Explained
-Virtual Machines
-Assembly to Machine Code
-How the Internet Works
-How DNS Works
-How HTTP Works
-How HTTPS Works
-How SSL/TLS Works
-How JWT Works
-How OAuth Works
-How APIs Work
-REST vs GraphQL
-WebSockets Explained
-CDNs Explained
-Load Balancers Explained
-How Search Engines Work
-How Google PageRank Works
-Compression Algorithms
+Trie
+Segment Tree
+Fenwick Tree
+Union Find
+KMP String Matching
+Rabin-Karp
 Huffman Coding
-Run-Length Encoding
-LZW Compression
-RSA Encryption
-AES Encryption
-Public Key Cryptography
-Digital Signatures
-Hashing Explained
-Merkle Trees
-Blockchain Explained
-Bitcoin Mining
-How Git Works
-Git Branching Explained
-Merge Conflicts Explained
-How Docker Works
-Containers vs Virtual Machines
-How Kubernetes Works
-How Operating Systems Schedule Tasks
-Processes vs Threads
-Deadlocks Explained
-Race Conditions
-Mutexes and Semaphores
-Producer-Consumer Problem
-How Databases Use Indexes
-B-Trees in Databases
-ACID Transactions
-CAP Theorem
+LRU Cache
+Bloom Filter
 Consistent Hashing
-Neural Networks Explained
+Stack
+Queue
+Linked List
+Doubly Linked List
+Circular Queue
+Hash Table
+Binary Search Tree
+AVL Tree
+Red Black Tree
+B Tree
+Graph
+Heap
+How DNS Works
+TCP Handshake
+HTTP vs HTTPS
+CDN
+Load Balancer
+VPN
+NAT
+Routers
+Firewalls
+Packet Switching
+Internet Routing
+Fiber Optics
+Tokenization
+Embeddings
+Attention Mechanism
+Transformer Architecture
+CNN
+RNN
 Gradient Descent
 Backpropagation
-How ChatGPT Predicts the Next Word
-Tokens Explained
-Embeddings Explained
-Attention Mechanism
-Transformers Explained
-Positional Encoding
-Self-Attention
-Mixture of Experts
-RAG Explained
-Vector Databases
-Diffusion Models
-GANs Explained
-How Stable Diffusion Generates Images
-Conway's Game of Life
-Langton's Ant
-Cellular Automata
-Perlin Noise
-Simplex Noise
-Procedural Terrain Generation
-Minecraft World Generation
-Ray Casting
+Stable Diffusion
+Reinforcement Learning
+Limits
+Derivatives
+Integrals
+Fourier Transform
+Taylor Series
+Complex Numbers
+Matrices
+Eigenvectors
+Vectors
+Linear Algebra
+Probability
+Bayes' Theorem
+Shortest Path
+Minimum Spanning Tree
+Traveling Salesman Problem
+Euler Path
+Hamiltonian Cycle
+Topological Sort
+Network Flow
+Caesar Cipher
+RSA Encryption
+AES
+SHA-256
+Digital Signatures
+Public Key Cryptography
+Diffie-Hellman
+Blockchain Basics
+Merkle Trees
+Process Scheduling
+Threads
+Deadlock
+Paging
+Virtual Memory
+Cache
+CPU Pipeline
+Context Switching
+B+ Trees
+Database Indexing
+SQL Query Execution
+Transactions
+ACID
+Replication
+Sharding
+CAP Theorem
+Bezier Curves
 Ray Tracing
-Pathfinding in Games
-Physics Engines
-Collision Detection
-Inverse Kinematics
-Bezier Animation
+Rasterization
+Perspective Projection
+3D Transformations
+Rotation Matrices
+Camera Projection
+Lighting Models
+Entropy
+Compression
+Shannon Information
+Error Correcting Codes
+Projectile Motion
+Waves
+Electric Fields
+Magnetic Fields
+Relativity
+Planetary Motion
+Chaos Theory
+Compound Interest
+Inflation
+Supply and Demand
+GDP
+Pareto Principle
+Game Theory
+Prisoner's Dilemma
+Normal Distribution
+Central Limit Theorem
+Regression
+Standard Deviation
+Correlation
+Hypothesis Testing
+Flood Fill
+Maze Solving
+Conway's Game of Life
+Cellular Automata
+Langton's Ant
+Mandelbrot Set
+Julia Sets
+Perlin Noise
+Wave Function Collapse
+A* Pathfinding
+Boids Simulation
 Particle Systems
-Wave Interference
-Double-Slit Experiment
-Time Dilation
-Length Contraction
-Black Hole Spacetime
-Orbital Mechanics
-Gravitational Slingshot
-How GPS Uses Relativity
-Quantum Tunnelling
-Schrödinger's Cat
-Quantum Entanglement
-How QR Codes Work
-How Barcodes Work
-The Story of Unix
-The Story of Linux
-The History of the Internet
-The Apollo Guidance Computer
-The Y2K Bug
-The Unix 2038 Problem
+Git Internals
+Caching
+Distributed Systems

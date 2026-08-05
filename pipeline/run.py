@@ -13,6 +13,7 @@ import subprocess
 from pathlib import Path
 
 import config
+import instagram_client
 import llm_client
 import mux
 import render
@@ -70,7 +71,7 @@ def main() -> None:
         print("[run] generating TTS audio...")
         subprocess.run(
             [
-                str(config.KOKORO_PY), str(Path(__file__).parent / "tts_worker.py"),
+                str(config.QWEN_TTS_PY), str(Path(__file__).parent / "tts_worker.py"),
                 str(beats_path), str(audio_dir), str(durations_path),
             ],
             check=True,
@@ -102,9 +103,14 @@ def main() -> None:
     video_url = youtube_client.upload_short(final_path, title, description)
     print(f"[run] published: {video_url}")
 
+    print("[run] uploading to Instagram...")
+    caption = instagram_client.build_caption(beats_with_durations)
+    reel_url = instagram_client.publish_reel(final_path, caption)
+    print(f"[run] published: {reel_url}")
+
     shutil.rmtree(output_dir)
     output_dir.mkdir(parents=True)
-    (output_dir / config.DONE_MARKER).write_text(f"{video_url}\n")
+    (output_dir / config.DONE_MARKER).write_text(f"{video_url}\n{reel_url}\n")
     print(f"[run] cleared {output_dir}")
 
     if counter_index is not None:

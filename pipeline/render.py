@@ -31,7 +31,7 @@ def render_scene(
         proc = subprocess.run(
             [
                 str(config.MANIM_PY), "-m", "manim", "render",
-                config.MANIM_QUALITY_FLAG, "--format", "mp4", "--resolution", config.RENDER_RESOLUTION,
+                config.MANIM_QUALITY_FLAG, "--format", "mp4",
                 "--media_dir", str(media_dir), "-o", OUTPUT_FILENAME,
                 str(scene_path), class_name,
             ],
